@@ -120,7 +120,16 @@ const SphereCluster = ({ activePage, overlayMode }) => {
   useFrame((state, delta) => {
     const clampedDelta = Math.min(delta, 0.1);
 
-    const targetSpeed = overlayMode !== 'none' ? 4.0 : 1.0;
+    // NEW SPEED LOGIC: 
+    // If an overlay is open, 'code' stays at its original 4x speed, 
+    // while all other clusters ('design', 'music', 'shop', 'home') drop to 3x speed.
+    let targetSpeed = 1.0;
+    if (overlayMode !== 'none') {
+      // NOTE: If you actually wanted the 'code' cluster to NOT speed up at all, 
+      // simply change that 4.0 to a 1.0!
+      targetSpeed = activePage === 'code' ? 4.0 : 3.0; 
+    }
+
     speedRef.current = THREE.MathUtils.damp(speedRef.current, targetSpeed, 5, clampedDelta);
     timeRef.current += clampedDelta * speedRef.current * 0.4;
     const t = timeRef.current;
