@@ -403,15 +403,17 @@ const PostCard = ({ post, onClick, compact }) => {
       {(!isLinkOnly && links.length > 0) && (
         <div style={{ position: 'absolute', bottom: '1rem', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'row', justifyContent: 'center', gap: '1rem', width: '100%', flexWrap: 'wrap' }}>
           {links.map((l, i) => (
-            <div key={i} style={{ background: '#FFF', borderRadius: '9999px', cursor: 'pointer', isolation: 'isolate' }}>
-              <a
-                href={l.url} target="_blank" rel="noreferrer"
-                onClick={e => e.stopPropagation()}
-                onPointerDown={(e) => e.stopPropagation()}
-                style={{ display: 'block', padding: '0.8rem 2rem', color: '#000', mixBlendMode: 'destination-out', textDecoration: 'none', fontSize: '1rem', fontWeight: 'bold', fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}
-              >
-                {l.text || 'visit link ↗'}
-              </a>
+            <div key={i} style={{ padding: '6px', border: '1px solid rgba(255,255,255,0.4)', borderRadius: '9999px', boxSizing: 'border-box' }}>
+              <div style={{ background: '#FFF', borderRadius: '9999px', cursor: 'pointer', isolation: 'isolate' }}>
+                <a
+                  href={l.url} target="_blank" rel="noreferrer"
+                  onClick={e => e.stopPropagation()}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  style={{ display: 'block', padding: '0.8rem 2rem', color: '#000', mixBlendMode: 'destination-out', textDecoration: 'none', fontSize: '1rem', fontWeight: 'bold', fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}
+                >
+                  {l.text || 'visit link ↗'}
+                </a>
+              </div>
             </div>
           ))}
         </div>
